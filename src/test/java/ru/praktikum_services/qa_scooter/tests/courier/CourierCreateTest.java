@@ -12,7 +12,7 @@ import static org.hamcrest.Matchers.equalTo;
 //
 public class CourierCreateTest {
     //Поля
-    private int courierId;
+    //private int courierId;
     private CourierClient courierClient;
     private CreateCourier createCourier;
     String uniqueCourierLogin = "Klimova_"+(""+System.currentTimeMillis()).substring(9,13);
@@ -68,8 +68,8 @@ public class CourierCreateTest {
     @Test
     @DisplayName("Проверка обязательности наличия полей: password")
     public void noPasswordTest(){
-        CreateCourier notLoginCourier=new CreateCourier(uniqueCourierLogin, null, firstName);
-        ValidatableResponse response = courierClient.create(notLoginCourier);
+        CreateCourier notPasswordCourier=new CreateCourier(uniqueCourierLogin, null, firstName);
+        ValidatableResponse response = courierClient.create(notPasswordCourier);
         response.statusCode(400);
     }
 
