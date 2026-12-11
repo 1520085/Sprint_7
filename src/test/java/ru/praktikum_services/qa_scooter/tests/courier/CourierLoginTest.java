@@ -1,5 +1,6 @@
 package ru.praktikum_services.qa_scooter.tests.courier;
 
+import groovy.util.logging.Log;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.After;
 import org.junit.Before;
@@ -8,6 +9,7 @@ import ru.praktikum_services.qa_scooter.client.CourierClient;
 import ru.praktikum_services.qa_scooter.pojo.courier.CreateCourier;
 import ru.praktikum_services.qa_scooter.pojo.courier.LoginCourier;
 
+import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
 public class CourierLoginTest {
@@ -46,5 +48,38 @@ public class CourierLoginTest {
             courierClient.authorization(loginCourier)
                     .statusCode(200)
                     .body("id", notNullValue());
-        }
+    }
+
+    @Test
+    @DisplayName("Для авторизации необходимо передать обязательное поле: Логин")
+    public void noLoginAuthTest(){
+        LoginCourier loginCourier = new LoginCourier(null, createCourier.getPassword());
+        courierClient.authorization(loginCourier)
+                .statusCode(400)
+                .body("message", equalTo("Недостаточно данных для входа"));
+    }
+    @Test
+    @DisplayName("Для авторизации необходимо передать обязательное поле: Пароль")
+    public void noPasswordAuthTest(){
+        LoginCourier loginCourier = new LoginCourier(createCourier.getLogin(),null);
+        courierClient.authorization(loginCourier)
+                .statusCode(400)
+                .body("message", equalTo("Недостаточно данных для входа"));
+    }
+    @Test
+    @DisplayName("Возврат ошибки при неверном логине")
+    public void getErrorWrongLoginTest(){
+        LoginCourier loginCourier = new LoginCourier("QwerTeen",createCourier.getPassword());
+        courierClient.authorization(loginCourier)
+                .statusCode(400)
+                .body("message",equalTo("Учетная запись не найдена"));
+    }
+    @Test
+    @DisplayName("Возврат ошибки при неверном пароле")
+    public void getErrorWrongPasswordTest(){
+        LoginCourier loginCourier = new LoginCourier(createCourier.getLogin(),"00005556");
+        courierClient.authorization(loginCourier)
+                .statusCode(400)
+                .body("message",equalTo("Учетная запись не найдена"));
+    }
 }
