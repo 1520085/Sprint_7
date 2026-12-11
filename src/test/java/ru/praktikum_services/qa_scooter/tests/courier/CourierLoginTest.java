@@ -71,7 +71,7 @@ public class CourierLoginTest {
     public void getErrorWrongLoginTest(){
         LoginCourier loginCourier = new LoginCourier("QwerTeen",createCourier.getPassword());
         courierClient.authorization(loginCourier)
-                .statusCode(400)
+                .statusCode(404)
                 .body("message",equalTo("Учетная запись не найдена"));
     }
     @Test
@@ -79,7 +79,7 @@ public class CourierLoginTest {
     public void getErrorWrongPasswordTest(){
         LoginCourier loginCourier = new LoginCourier(createCourier.getLogin(),"00005556");
         courierClient.authorization(loginCourier)
-                .statusCode(400)
+                .statusCode(404)
                 .body("message",equalTo("Учетная запись не найдена"));
     }
 }
