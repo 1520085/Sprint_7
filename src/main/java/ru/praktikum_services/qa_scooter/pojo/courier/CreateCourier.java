@@ -33,6 +33,12 @@ public class CreateCourier {
     //Конструкторы
     public CreateCourier(){} //для Gson
 
+    /**
+     *
+     * @param login Логин
+     * @param password Пароль
+     * @param firstName Имя
+     */
     public CreateCourier(String login, String password, String firstName) {
         this.login = login;
         this.password = password;
