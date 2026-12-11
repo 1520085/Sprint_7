@@ -12,7 +12,6 @@ import static org.hamcrest.Matchers.equalTo;
 //
 public class CourierCreateTest {
     //Поля
-    //private int courierId;
     private CourierClient courierClient;
     private CreateCourier createCourier;
     String uniqueCourierLogin = "Klimova_"+(""+System.currentTimeMillis()).substring(9,13);
@@ -43,7 +42,7 @@ public class CourierCreateTest {
 
     //Тесты
     @Test
-    @DisplayName("Успешное создание курика с ответом 201")
+    @DisplayName("Успешное создание курьера с ответом 201")
     public void courierCanBeCreatedTest(){
         ValidatableResponse response = courierClient.create(createCourier);
         response.statusCode(201);
