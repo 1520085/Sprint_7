@@ -9,7 +9,7 @@ import io.restassured.specification.RequestSpecification;
 public class ParentClient {
 
     protected static final String HOME_URL = "http://qa-scooter.praktikum-services.ru"; //Базовый URL
-    protected RequestSpecification getBaseSpec() {
+    protected RequestSpecification getBaseSpecification() {
         return new RequestSpecBuilder()
                 .setBaseUri(HOME_URL) //Подставляем базовый url
                 .setContentType(ContentType.JSON) //Добавляем в запрос Content-Type: application/json
