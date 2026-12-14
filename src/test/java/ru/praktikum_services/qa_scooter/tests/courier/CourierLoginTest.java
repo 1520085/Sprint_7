@@ -9,6 +9,7 @@ import ru.praktikum_services.qa_scooter.client.CourierClient;
 import ru.praktikum_services.qa_scooter.pojo.courier.CreateCourier;
 import ru.praktikum_services.qa_scooter.pojo.courier.LoginCourier;
 
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
@@ -46,7 +47,7 @@ public class CourierLoginTest {
     public void courierCanLoginTest(){
             LoginCourier loginCourier = new LoginCourier(createCourier.getLogin(),createCourier.getPassword());
             courierClient.authorization(loginCourier)
-                    .statusCode(200)
+                    .statusCode(SC_OK)
                     .body("id", notNullValue());
     }
 
@@ -55,7 +56,7 @@ public class CourierLoginTest {
     public void noLoginAuthTest(){
         LoginCourier loginCourier = new LoginCourier(null, createCourier.getPassword());
         courierClient.authorization(loginCourier)
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
     @Test
@@ -63,7 +64,7 @@ public class CourierLoginTest {
     public void noPasswordAuthTest(){
         LoginCourier loginCourier = new LoginCourier(createCourier.getLogin(),null);
         courierClient.authorization(loginCourier)
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
     @Test
@@ -71,7 +72,7 @@ public class CourierLoginTest {
     public void getErrorWrongLoginTest(){
         LoginCourier loginCourier = new LoginCourier("QwerTeen",createCourier.getPassword());
         courierClient.authorization(loginCourier)
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message",equalTo("Учетная запись не найдена"));
     }
     @Test
@@ -79,7 +80,7 @@ public class CourierLoginTest {
     public void getErrorWrongPasswordTest(){
         LoginCourier loginCourier = new LoginCourier(createCourier.getLogin(),"00005556");
         courierClient.authorization(loginCourier)
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message",equalTo("Учетная запись не найдена"));
     }
 }
