@@ -81,6 +81,4 @@ public class CourierCreateTest {
         ValidatableResponse response = courierClient.create(createCourier);
         response.body("ok",equalTo(true));
 }
-
-    }
 }
