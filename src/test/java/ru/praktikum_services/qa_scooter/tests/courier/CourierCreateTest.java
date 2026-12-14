@@ -1,5 +1,6 @@
 package ru.praktikum_services.qa_scooter.tests.courier;
 //Импорты
+import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -50,6 +51,7 @@ public class CourierCreateTest {
 
     @Test
     @DisplayName("Нельзя создать двух одинаковых курьеров")
+    @Description("Так же проверка вывода ошибки")
     public void duplicateCourierNoCreatedTest(){
         courierClient.create(createCourier);
         ValidatableResponse response = courierClient.create(createCourier);
@@ -59,6 +61,7 @@ public class CourierCreateTest {
 
     @Test
     @DisplayName("Проверка обязательности наличия полей: login")
+    @Description("Так же проверка вывода ошибки")
     public void noLoginTest(){
         CreateCourier notLoginCourier=new CreateCourier(null, uniquePassword, firstName);
         ValidatableResponse response = courierClient.create(notLoginCourier);
@@ -68,6 +71,7 @@ public class CourierCreateTest {
 
     @Test
     @DisplayName("Проверка обязательности наличия полей: password")
+    @Description("Так же проверка вывода ошибки")
     public void noPasswordTest(){
         CreateCourier notPasswordCourier=new CreateCourier(uniqueCourierLogin, null, firstName);
         ValidatableResponse response = courierClient.create(notPasswordCourier);
