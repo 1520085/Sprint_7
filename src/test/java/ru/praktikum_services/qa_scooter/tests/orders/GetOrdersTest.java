@@ -7,7 +7,7 @@ import ru.praktikum_services.qa_scooter.client.OrderClient;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.*;
 
-public class getOrdersTest {
+public class GetOrdersTest {
     @Test
     @DisplayName("Получение списка заказов")
     public void getOrdersTest(){
