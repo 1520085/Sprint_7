@@ -53,7 +53,8 @@ public class CourierCreateTest {
     public void duplicateCourierNoCreatedTest(){
         courierClient.create(createCourier);
         ValidatableResponse response = courierClient.create(createCourier);
-        response.statusCode(409);
+        response.statusCode(409)
+                .body("message",equalTo("Этот логин уже используется. Попробуйте другой."));
     }
 
     @Test
@@ -61,7 +62,8 @@ public class CourierCreateTest {
     public void noLoginTest(){
         CreateCourier notLoginCourier=new CreateCourier(null, uniquePassword, firstName);
         ValidatableResponse response = courierClient.create(notLoginCourier);
-        response.statusCode(400);
+        response.statusCode(400)
+                .body("message", equalTo("Недостаточно данных для создания учетной записи"));;
     }
 
     @Test
@@ -69,7 +71,8 @@ public class CourierCreateTest {
     public void noPasswordTest(){
         CreateCourier notPasswordCourier=new CreateCourier(uniqueCourierLogin, null, firstName);
         ValidatableResponse response = courierClient.create(notPasswordCourier);
-        response.statusCode(400);
+        response.statusCode(400)
+                .body("message", equalTo("Недостаточно данных для создания учетной записи"));;
     }
 
     @Test
@@ -78,18 +81,6 @@ public class CourierCreateTest {
         ValidatableResponse response = courierClient.create(createCourier);
         response.body("ok",equalTo(true));
 }
-    @Test
-    @DisplayName("Проверка вывода ошибки при отсутствии обязательного поля")
-    public void getErrorWithoutLoginTest(){
-        CreateCourier notLoginCourier = new CreateCourier(null, uniquePassword, firstName);
-        ValidatableResponse response = courierClient.create(notLoginCourier);
-        response.body("message", equalTo("Недостаточно данных для создания учетной записи"));
-    }
-    @Test
-    @DisplayName("Проверка вывода ошибки при повторном создании учётной записи")
-    public void getErrorWhenLoginTaken(){
-        courierClient.create(createCourier);
-        ValidatableResponse response = courierClient.create(createCourier);
-        response.body("message", equalTo("Этот логин уже используется. Попробуйте другой."));
+
     }
 }
