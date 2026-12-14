@@ -11,6 +11,7 @@ import ru.praktikum_services.qa_scooter.pojo.order.CreateOrder;
 
 import java.util.List;
 
+import static org.apache.http.HttpStatus.SC_CREATED;
 import static org.hamcrest.Matchers.notNullValue;
 //
 
@@ -51,7 +52,7 @@ public class CreateOrderTest {
                 color
         );
         orderClient.CreateOrder(order)
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("track", notNullValue());
     }
 }
