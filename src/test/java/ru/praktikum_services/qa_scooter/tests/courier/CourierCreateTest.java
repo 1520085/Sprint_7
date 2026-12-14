@@ -9,6 +9,9 @@ import org.junit.Test;
 import ru.praktikum_services.qa_scooter.client.CourierClient;
 import ru.praktikum_services.qa_scooter.pojo.courier.CreateCourier;
 import ru.praktikum_services.qa_scooter.pojo.courier.LoginCourier;
+//HTTP коды
+//
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.equalTo;
 //
 public class CourierCreateTest {
@@ -46,7 +49,7 @@ public class CourierCreateTest {
     @DisplayName("Успешное создание курьера с ответом 201")
     public void courierCanBeCreatedTest(){
         ValidatableResponse response = courierClient.create(createCourier);
-        response.statusCode(201);
+        response.statusCode(SC_CREATED);
     }
 
     @Test
@@ -55,7 +58,7 @@ public class CourierCreateTest {
     public void duplicateCourierNoCreatedTest(){
         courierClient.create(createCourier);
         ValidatableResponse response = courierClient.create(createCourier);
-        response.statusCode(409)
+        response.statusCode(SC_CONFLICT)
                 .body("message",equalTo("Этот логин уже используется. Попробуйте другой."));
     }
 
@@ -65,7 +68,7 @@ public class CourierCreateTest {
     public void noLoginTest(){
         CreateCourier notLoginCourier=new CreateCourier(null, uniquePassword, firstName);
         ValidatableResponse response = courierClient.create(notLoginCourier);
-        response.statusCode(400)
+        response.statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для создания учетной записи"));;
     }
 
@@ -75,7 +78,7 @@ public class CourierCreateTest {
     public void noPasswordTest(){
         CreateCourier notPasswordCourier=new CreateCourier(uniqueCourierLogin, null, firstName);
         ValidatableResponse response = courierClient.create(notPasswordCourier);
-        response.statusCode(400)
+        response.statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для создания учетной записи"));;
     }
 
